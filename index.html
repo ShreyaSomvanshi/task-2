@@ -1,9 +1,23 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Game</title>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
-
+        <h1>Chroma Cascade</h1>
+        <div id="game-container">
+            <div id="score">Score: 0</div>
+            <div id="lives">Lives: 3</div>
+            <div id="paddle"></div>
+            <div id="game-over-screen" style="display: none;">
+                <h2>Game Over!</h2>
+                <button id="restart-button">Restart</button>
+                <p id="final-score">Your Score: 0</p>
+             </div>
+        </div>
+        <script src="script.js"></script>
     </body>
 </html>

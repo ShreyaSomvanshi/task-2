@@ -1,0 +1,92 @@
+body{
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; 
+    background-color: rgb(26, 26, 46);
+    color: rgb(224, 224, 224);
+    overflow: hidden;
+}
+h1{
+    color: rgb(0, 188, 212);
+}
+#game-container{
+    width: 30vw;
+    height: 60vh;
+    background-color: rgb(44, 0, 62); 
+    border: 5px solid rgb(0, 188, 212); 
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.5);
+}
+#score, #lives {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-weight: bold;
+    color: rgb(253, 216, 53);
+    text-shadow: 0 0 8px rgba(253, 216, 53, 0.9);
+    z-index: 10;
+}
+#lives{
+    left: unset; 
+    right: 15px;
+}
+#paddle{
+    position: absolute;
+    width: 50%;
+    height: 3%;
+    background-color: rgb(233, 30, 99);
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    z-index: 5;
+}
+#game-over-screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    border-radius: 10px;
+    z-index: 20; 
+}
+#game-over-screen h2 {
+    color: rgb(253, 216, 53);
+    margin-bottom: 20px;
+}
+.blob {
+    position: absolute;
+    width: 10%;
+    height: 10%;
+    border-radius: 50%;
+    transition: background-color 0.1s ease;
+}
+#final-score {
+    color: rgb(238, 238, 238);
+    margin-bottom: 30px;
+}
+#restart-button {
+    padding: 15px 30px;
+    background-color: rgb(0, 188, 212);
+    color: rgb(26, 26, 46); 
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgb(0, 188, 212);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+#restart-button:hover {
+    background-color: #00e5ff;
+    box-shadow: 0 0 25px #00e5ff;
+}
