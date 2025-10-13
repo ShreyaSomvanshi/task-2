@@ -12,11 +12,11 @@ const PADDLE_RELATIVE_WIDTH = 0.25;
 const BLOB_RELATIVE_SIZE = 0.10;
 let PADDLE_HEIGHT = GAME_HEIGHT * PADDLE_RELATIVE_HEIGHT;
 let BLOB_SIZE = GAME_WIDTH * BLOB_RELATIVE_SIZE;
-let FALL_SPEED = 2;
 const PADDLE_COLORS = ['#e91e63', '#4fc3f7', '#8bc34a', '#ffeb3b'];
 let score = 0;
 let lives = 3;
 let blobs = [];
+let FALL_SPEED = 2;
 let gameOver = false;
 let difficultyLevel = 0;
 let lastBlobTime = 0;
@@ -24,12 +24,12 @@ let BLOB_SPAWN_INTERVAL = 700;
 let currentPaddleColorIndex = 0;
 let currentPaddleColor = PADDLE_COLORS[currentPaddleColorIndex];
 let paddleX = 0; 
-const PADDLE_SPEED = 5; 
 let movingLeft = false;
 let movingRight = false;
 let gameInterval;
 const FRAME_RATE = 1000 / 60; 
-function updateDerivedDimensions() {
+const Score_sound = new Audio('\sound\coin-collision-sound-342335.mp3')
+function Dimensions() {
     GAME_WIDTH = gameContainer.offsetWidth;
     GAME_HEIGHT = gameContainer.offsetHeight;
     PADDLE_HEIGHT = GAME_HEIGHT * PADDLE_RELATIVE_HEIGHT;
@@ -59,12 +59,12 @@ function createBlob() {
         size: BLOB_SIZE,
     });
 }
-function updatePaddlePosition() {
+function updatePaddle() {
     if (movingLeft) {
-        paddleX = Math.max(0, paddleX - PADDLE_SPEED);
+        paddleX = Math.max(0, paddleX - 5);
     }
     if (movingRight) {
-        paddleX = Math.min(GAME_WIDTH - paddle.offsetWidth, paddleX + PADDLE_SPEED);
+        paddleX = Math.min(GAME_WIDTH - paddle.offsetWidth, paddleX + 5);
     }
     paddle.style.left = `${paddleX}px`;
 }
@@ -96,6 +96,8 @@ function updateBlobs() {
             if (blob.color === currentPaddleColor) {
                 score += 10;
                 scoreDisplay.textContent = `Score: ${score}`;
+                Score_sound.currentTime = 0;
+                Score_sound.play();
             } else {
                 lives--;
                 livesDisplay.textContent = `Lives: ${lives}`;
@@ -119,13 +121,6 @@ function updateBlobs() {
         }
     }
 }
-function updateDifficulty() {
-    if (score > 0 && Math.floor(score / 100) > difficultyLevel) {
-        difficultyLevel = Math.floor(score / 100);
-        FALL_SPEED = Math.min(2 + difficultyLevel * 0.5, 7);
-        BLOB_SPAWN_INTERVAL = Math.max(300, 700 - difficultyLevel * 50);
-    }
-}
 function gameLoop() {
     const currentTime = performance.now(); 
     if (gameOver) {
@@ -134,16 +129,16 @@ function gameLoop() {
         finalScoreDisplay.textContent = `Your Score: ${score}`;
         return;
     }
-    updatePaddlePosition();
+    updatePaddle();
     if (currentTime - lastBlobTime > BLOB_SPAWN_INTERVAL) {
         createBlob();
         lastBlobTime = currentTime;
     }
     updateBlobs();
-    updateDifficulty();
+    increaseDifficulty
 }
 function startGame() {
-    updateDerivedDimensions(); 
+    Dimensions(); 
     paddleX = GAME_WIDTH * 0.5 - (paddle.offsetWidth * 0.5);
     paddle.style.left = `${paddleX}px`;
     paddle.style.backgroundColor = currentPaddleColor; 
@@ -152,6 +147,13 @@ function startGame() {
     gameOverScreen.style.display = 'none'; 
     gameInterval = setInterval(gameLoop, FRAME_RATE);
 }
+function increaseDifficulty() {
+    if (score > 0 && Math.floor(score / 100) > difficultyLevel) {
+        difficultyLevel = Math.floor(score / 100);
+        FALL_SPEED = Math.min(2 + difficultyLevel * 0.5, 7);
+        BLOB_SPAWN_INTERVAL = Math.max(300, 700 - difficultyLevel * 50);
+    }
+}
 function resetGame() {
     clearInterval(gameInterval); 
     gameOverScreen.style.display = 'none';
@@ -159,8 +161,8 @@ function resetGame() {
     blobs = [];
     score = 0;
     lives = 3;
-    gameOver = false;
     FALL_SPEED = 2;
+    gameOver = false;
     difficultyLevel = 0;
     BLOB_SPAWN_INTERVAL = 700;
     lastBlobTime = 0;
@@ -172,19 +174,28 @@ function resetGame() {
 }
 document.addEventListener('keydown', (event) => {
     if (gameOver) return;
-
     if (event.code === 'Space' || event.code === 'ArrowUp') {
         currentPaddleColorIndex = (currentPaddleColorIndex + 1) % PADDLE_COLORS.length;
         currentPaddleColor = PADDLE_COLORS[currentPaddleColorIndex];
         paddle.style.backgroundColor = currentPaddleColor;
     }
-     else if (event.code ==='ArrowLeft' ) {
-        movingLeft = true;
+    else if (event.code ==='ArrowLeft' ) {
+        movingLeft = true; 
     }
     else if (event.code ==='ArrowRight' ) {
         movingRight = true;
     }
 });
+document.addEventListener('keyup', (event) => {
+    if (gameOver) return;
+
+    if (event.code === 'ArrowLeft') {
+        movingLeft = false;
+    }
+    else if (event.code === 'ArrowRight') {
+        movingRight = false;
+    }
+});
 restartButton.addEventListener('click', resetGame);
-window.addEventListener('resize', updateDerivedDimensions);
+window.addEventListener('resize', Dimensions);
 startGame();
